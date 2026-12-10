@@ -29,5 +29,28 @@ public class Main{
         // printList
         System.out.println("\n--- Updated Student List (After Removal) ---");
         studentList.printList();
+
+
+        System.out.println("-/ Task 2: Registration Queue (FIFO) /-");
+        RegistrationQueue queue = new RegistrationQueue();
+        queue.enqueue(new Student(201 , "Christopher Moltisanti" , "Stockbroker" , 4.00 , 40));
+        queue.enqueue(new Student(202 , "Sümeyya Çakırgöz" , "Nursing" , 2.93 , 53));
+        queue.enqueue(new Student(203 , "Merve Tekin" , "International Logistics" , 2.47 , 22));
+        queue.enqueue(new Student(204 , "Onur Kavlak" , "Public Finance" , 2.83 , 42));
+        //Sırayı yazdırma
+        System.out.println("\n---Initial Registration Queue (4 Students)---");
+        queue.printQueue();
+        // Sıranın en önüne bakma
+        System.out.println("\n--- Next Student in Line (Peek) ---");
+        System.out.println(queue.peek());
+
+        // İlk iki öğrenciyi kuyruktan çıkarıyoruz
+        System.out.println("\n---  Removing First Two Students from the Queue ---");
+        System.out.println("Processed: " + queue.dequeue());
+        System.out.println("Processed: " + queue.dequeue());
+
+        // Öğrenciler çıktıktan sonraki kuyruk
+        System.out.println("\n--- Remaining Queue ---");
+        queue.printQueue();
     }
 }
